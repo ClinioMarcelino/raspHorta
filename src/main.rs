@@ -18,25 +18,21 @@ use rppal::gpio::Gpio;
 use rppal::system::DeviceInfo;
 
 use std::io::{self, Write};
+mod m; 
+use m::led::Led;
 
-// Gpio uses BCM pin numbering. BCM GPIO 23 is tied to physical pin 16.
-const GPIO_LED: u8 = 23;
 
 fn main() -> Result<(), Box<dyn Error>> {
     println!("Blinking an LED on a {}.", DeviceInfo::new()?.model());
 
-    // let mut pin = Gpio::new()?.get(GPIO_LED)?.into_output();
-
+    let mut led = Led::new();
     
-loop {
-    println!("LED on");
-    io::stdout().flush().unwrap();
-    thread::sleep(Duration::from_millis(1000));
-
-    println!("LED off");
-    io::stdout().flush().unwrap();
-    thread::sleep(Duration::from_millis(1000));
-}
+    loop {
+        println!("{}",led.state());
+        io::stdout().flush().unwrap();
+        thread::sleep(Duration::from_millis(1000));
+        led.change();
+    }
 
     Ok(())
 }
